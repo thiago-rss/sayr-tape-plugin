@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-paper="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sayr Tape — Astrolábio Onírico de Fita</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="atelier-shell">
+    <header class="atelier-header">
+      <div class="brand-group">
+        <svg class="brand-seal" viewBox="0 0 36 36" aria-hidden="true">
+          <path d="M4 18 C10 8 26 8 32 18 C26 28 10 28 4 18 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="18" cy="18" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="18" cy="18" r="2.2" fill="currentColor"/>
+        </svg>
+        <div class="brand-copy">
+          <span class="brand-kicker">SAYR STUDIO &middot; DREAMCORE TAPE</span>
+          <h1 class="brand-title">Sayr Tape</h1>
+        </div>
+        <span id="status-pill" class="status-pill">Astrolábio Pronto &middot; 4 Órbitas</span>
+      </div>
+
+      <div class="header-actions">
+        <div class="vu-single" aria-label="Nível de saída">
+          <span>OUT</span>
+          <div class="vu-track"><div id="vu-out" class="vu-bar"></div></div>
+        </div>
+        <button id="btn-play" class="pill-btn accent is-active">Reproduzir</button>
+        <button id="btn-tape-stop" class="pill-btn">Parar Fita</button>
+        <button id="btn-import" class="pill-btn">Importar Áudio</button>
+        <button id="btn-export" class="pill-btn">Bounce WAV</button>
+        <button id="btn-paper" class="pill-btn">Papel</button>
+        <button id="btn-bypass" class="pill-btn">Bypass</button>
+      </div>
+    </header>
+
+    <main class="atelier-stage">
+      <!-- ASA ORBITAL ESQUERDA -->
+      <aside class="rail rail-left">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">01 &middot; ÓRBITAS (<strong id="val-orbit-count">4</strong>) &middot; CAMADAS (<strong id="val-layer-count">1</strong>)</span>
+              <h2>Rolos &amp; Artefatos</h2>
+            </div>
+            <div class="head-btns">
+              <button id="btn-orbit-dec" class="mini-btn" title="Remover órbita">&minus;</button>
+              <button id="btn-orbit-inc" class="mini-btn" title="Adicionar órbita (até 8)">+</button>
+            </div>
+          </div>
+
+          <div id="reel-tabs" class="reel-tabs" role="tablist" aria-label="Selecionar órbita"></div>
+
+          <div class="preset-stack-row">
+            <select id="preset-select" class="atelier-select" aria-label="12 Artefatos Oníricos"></select>
+            <button id="btn-stack-preset" class="mini-btn accent-subtle" title="Empilhar este artefato como nova camada sem apagar as órbitas atuais">+ Camada</button>
+          </div>
+
+          <div class="btn-row-3">
+            <button id="btn-overdub" class="mini-btn" title="Gravar áudio da entrada sobre a órbita ativa">Overdub</button>
+            <button id="btn-seed" class="mini-btn accent-subtle" title="Adicionar nova semente harmônica na órbita ativa">+ Semente</button>
+            <button id="btn-clear-reel" class="mini-btn" title="Limpar fita da órbita ativa">Limpar</button>
+          </div>
+        </section>
+
+        <!-- DIALS ORBITAIS DA FITA ATIVA -->
+        <section class="panel orbital-panel">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">02 &middot; FITA ATIVA (<strong id="val-active-reel">R1</strong>)</span>
+              <h2>Dials Orbitais</h2>
+            </div>
+            <button id="btn-ratio-lock" class="mini-btn" title="Travar velocidade em razões musicais">Ratio Lock</button>
+          </div>
+
+          <div class="knob-row-2">
+            <div class="knob-slot" data-scope="reel" data-param="speed" data-label="Velocidade" data-min="-2" data-max="2" data-step="0.01" data-unit="x"></div>
+            <div class="knob-slot compact" data-scope="reel" data-param="loopStart" data-label="Início" data-min="0" data-max="0.9" data-step="0.01" data-unit="%"></div>
+          </div>
+          <div class="knob-row-2">
+            <div class="knob-slot" data-scope="reel" data-param="lengthSec" data-label="Órbita (s)" data-min="0.5" data-max="20" data-step="0.1" data-unit="s"></div>
+            <div class="knob-slot compact" data-scope="reel" data-param="loopEnd" data-label="Fim" data-min="0.1" data-max="1" data-step="0.01" data-unit="%"></div>
+          </div>
+          <div class="knob-row-2">
+            <div class="knob-slot" data-scope="reel" data-param="gain" data-label="Ganho" data-min="0" data-max="1.2" data-step="0.01" data-unit="%"></div>
+            <div class="knob-slot" data-scope="reel" data-param="pan" data-label="Espaço Pan" data-min="-1" data-max="1" data-step="0.05" data-unit="pan"></div>
+          </div>
+        </section>
+
+        <section class="panel compact-panel">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">03 &middot; RAZÕES PRIMAS</span>
+              <h2>Proporções</h2>
+            </div>
+            <button id="btn-reset-mix" class="mini-btn">Reset</button>
+          </div>
+          <select id="prime-select" class="atelier-select full" aria-label="Razões primas">
+            <option value="3.1,5.3,7.1,11.3">Primos Clássicos (3.1 · 5.3 · 7.1 · 11.3s)</option>
+            <option value="2.3,3.7,5.9,8.3">Micro-Loops (2.3 · 3.7 · 5.9 · 8.3s)</option>
+            <option value="4.1,6.7,10.1,13.7">Deriva Longa (4.1 · 6.7 · 10.1 · 13.7s)</option>
+          </select>
+        </section>
+      </aside>
+
+      <!-- CENTRO: ASTROLÁBIO DREAMCORE + CAMADAS SIMULTÂNEAS + MIXER -->
+      <section class="center-stage">
+        <div class="recipe-hud">
+          <button id="btn-stack-mode" class="mini-btn" title="Quando ativo, clicar numa Receita empilha sobre o som atual em vez de substituir">Empilhar</button>
+          <button class="recipe-chip" data-recipe="0">Polirritmia Prima</button>
+          <button class="recipe-chip" data-recipe="1">Oitavas &amp; Reverso</button>
+          <button class="recipe-chip" data-recipe="2">Deriva &amp; Desgaste</button>
+          <button class="recipe-chip" data-recipe="3">Cânone Duplo</button>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="tape-canvas"></canvas>
+          <div class="canvas-hint">Clique/arraste numa órbita para scrub &middot; Duplo clique: Mute &middot; Combine as 4 camadas FX abaixo</div>
+        </div>
+
+        <!-- CAMADAS SIMULTÂNEAS DE EFEITOS (MULTI-FX STRATA) -->
+        <div class="fx-strata-bar" aria-label="Camadas simultâneas de efeitos">
+          <span class="strata-label">CAMADAS FX</span>
+          <button id="btn-fx-shimmer" class="strata-chip is-active" title="Halo espectral uma oitava acima">Espectro +8va</button>
+          <button id="btn-fx-sub" class="strata-chip" title="Sombra sub-harmônica em meia velocidade">Abismo -8va</button>
+          <button id="btn-fx-reverse" class="strata-chip" title="Reflexo granular em eco reverso">Espelho Rev</button>
+          <button id="btn-fx-nebula" class="strata-chip is-active" title="Câmara liminal modulada de 4 canais">Nébula</button>
+          <div class="strata-depth">
+            <div class="knob-slot mini-inline" data-scope="global" data-param="layerDepth" data-label="Profundidade" data-min="0" data-max="1" data-step="0.01" data-unit="%"></div>
+          </div>
+        </div>
+
+        <div id="reel-mixer-grid" class="reel-mixer-grid" aria-label="Mixer simultâneo das órbitas"></div>
+      </section>
+
+      <!-- ASA ORBITAL DIREITA -->
+      <aside class="rail rail-right">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">04 &middot; RITUAIS DA FITA</span>
+              <h2>Ações na Órbita</h2>
+            </div>
+          </div>
+          <div class="ritual-grid">
+            <button id="btn-mute" class="mini-btn">Mute</button>
+            <button id="btn-solo" class="mini-btn">Solo</button>
+            <button id="btn-reverse" class="mini-btn">Reverso</button>
+            <button id="btn-freeze" class="mini-btn">Freeze</button>
+            <button id="btn-sync" class="mini-btn">Sync</button>
+            <button id="btn-splice" class="mini-btn accent-subtle" title="Cortar e permutar segmentos da órbita ativa">Splice</button>
+          </div>
+        </section>
+
+        <!-- MATÉRIA ANALÓGICA -->
+        <section class="panel orbital-panel">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">05 &middot; MATÉRIA ANALÓGICA</span>
+              <h2>Alquimia Magnética</h2>
+            </div>
+          </div>
+          <div class="knob-row-2">
+            <div class="knob-slot" data-scope="reel" data-param="feedback" data-label="Feedback" data-min="0" data-max="0.98" data-step="0.01" data-unit="%"></div>
+            <div class="knob-slot compact" data-scope="global" data-param="cascade" data-label="Cascata" data-min="0" data-max="0.65" data-step="0.01" data-unit="%"></div>
+          </div>
+          <div class="knob-row-2">
+            <div class="knob-slot" data-scope="global" data-param="saturation" data-label="Saturação" data-min="0.5" data-max="3.5" data-step="0.05" data-unit="x"></div>
+            <div class="knob-slot compact" data-scope="global" data-param="crosstalk" data-label="Crosstalk" data-min="0" data-max="1" data-step="0.01" data-unit="%"></div>
+          </div>
+          <div class="knob-row-2">
+            <div class="knob-slot" data-scope="global" data-param="wear" data-label="Desgaste" data-min="0" data-max="0.9" data-step="0.01" data-unit="%"></div>
+            <div class="knob-slot compact" data-scope="global" data-param="dualHeadOffset" data-label="Cânone" data-min="0" data-max="0.5" data-step="0.01" data-unit="%"></div>
+          </div>
+          <div class="knob-row-2">
+            <div class="knob-slot" data-scope="reel" data-param="drift" data-label="Drift / Wow" data-min="0" data-max="2" data-step="0.05" data-unit="x"></div>
+            <div class="knob-slot compact" data-scope="global" data-param="oxidize" data-label="Oxidação" data-min="0" data-max="1" data-step="0.01" data-unit="%"></div>
+          </div>
+        </section>
+
+        <section class="panel compact-panel">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">06 &middot; TOM MASTER</span>
+              <h2>Filtro de Tom</h2>
+            </div>
+            <strong id="val-tone" class="mono-val">14.0 kHz</strong>
+          </div>
+          <input id="rng-tone" class="atelier-range" type="range" min="800" max="16000" step="100" value="14000" />
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="sayr-tape-canvas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
